@@ -16,7 +16,7 @@ function stage(box,ratio,draw,label){
     if(vis&&!RM)kick()};
   const kick=()=>{if(!run){run=true;requestAnimationFrame(frame)}};
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()});io.observe(c);
-  const ro=new ResizeObserver(()=>kick());ro.observe(c);kick();
+  const ro=new ResizeObserver(()=>kick());ro.observe(c);kick();addEventListener('tint',()=>{C=null;kick()});
   c.kick=kick;return c;
 }
 const chips=(box,items,cur,on,label)=>{const r=h('div','chips');r.setAttribute('role','group');if(label)r.setAttribute('aria-label',label);items.forEach(([id,t])=>{const b=h('button','chip',t);b.setAttribute('aria-pressed',id===cur);b.onclick=()=>{[...r.children].forEach(k=>k.setAttribute('aria-pressed',k===b));on(id)};r.append(b)});box.append(r);return r};
@@ -188,20 +188,11 @@ kabaad(box){
   const D=['M22 6h16v48H22zM26 12h8M30 48h0','M12 14h36v24H12zM6 42h48l-4 6H10z','M14 18c30-14 30 22 6 12s8 26 26 8M46 38l6 6','M6 12h48v34H6zM12 18h28v22H12zM47 22h0M47 30h0M18 46v6M42 46v6','M4 22h52v18H4zM10 28h4M20 28h4M30 28h4M40 28h4M16 35h28','M6 20h48v28H6zM14 34a7 7 0 1 0 14 0a7 7 0 1 0-14 0M36 28h12M36 34h12M44 20L52 6','M14 34c0-24 32-24 32 0M10 34h8v12h-8zM42 34h8v12h-8z','M8 32h44v14H8zM16 32V10M44 32V10M16 39h0M24 39h0'];
   I.forEach(([n,k],i)=>{const b=h('button','jnk');b.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="${D[i]}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;b.append(h('span','',n));b.setAttribute('aria-pressed','false');b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));up()};g.append(b)});const cap=say(box),up=()=>{const k=[...on].reduce((a,i)=>a+I[i][1],0);cap.textContent=on.size?`${on.size} thing${on.size>1?'s':''}, about ${k<1?Math.round(k*1000)+' g':k.toFixed(1)+' kg'} that won’t reach a landfill.`:'The pickup is empty.'};up();
 },
-/* ---------- Landscapes: draw your own ---------- */
+/* ---------- Landscapes: the wallpaper maker lives in wallpaper/ and loads only when this page opens ---------- */
 land(box){
-  let hour=17.5,rough=.5,seed=11;
-  const nz=s=>{const r=rand(s),v=Array.from({length:256},()=>r()*2-1);return x=>{const i=Math.floor(x),f=x-i,u=(1-Math.cos(f*Math.PI))/2,q=k=>v[((k%256)+256)%256];return q(i)*(1-u)+q(i+1)*u}};
-  const K=[[0,'#0b1033','#2b2f63','#3c4478'],[5.5,'#2a2a66','#e58a8a','#5d5a92'],[7,'#6fa3dc','#ffd9a8','#6d86b5'],[12,'#3f8fdc','#d7eefb','#5f86a8'],[16.5,'#5f97d2','#ffe1ad','#6c7fae'],[18.3,'#4a2f73','#ff8a4f','#6b4a86'],[20,'#161641','#6d3f78','#3b356b'],[24,'#0b1033','#2b2f63','#3c4478']];
-  const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mc=(a,b,t)=>{a=hx(a);b=hx(b);return'#'+a.map((v,i)=>Math.round(mix(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
-  const c=stage(box,'16/9',(x,w,H,t)=>{let i=0;while(i<K.length-2&&hour>K[i+1][0])i++;const f=clamp((hour-K[i][0])/(K[i+1][0]-K[i][0])),[A,B,D]=[1,2,3].map(k=>mc(K[i][k],K[i+1][k],f));const g=x.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,A);g.addColorStop(1,B);x.fillStyle=g;x.fillRect(0,0,w,H);
-    const night=clamp(Math.max(6-hour,hour-18.8)/1.4),r=rand(5);x.fillStyle='#fff';for(let k=0;k<90;k++){x.globalAlpha=night*(.3+.6*r());x.fillRect(r()*w,r()*H*.6,1.7,1.7)}x.globalAlpha=1;
-    const sun=(hour-6)/12.6,sx=w*(.08+.84*sun),sy=H*(.66-.5*Math.sin(clamp(sun)*Math.PI));if(sun>-.05&&sun<1.05){const q=x.createRadialGradient(sx,sy,4,sx,sy,w*.16);q.addColorStop(0,'rgba(255,240,200,.9)');q.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=q;x.fillRect(0,0,w,H);x.fillStyle='#fff6dc';x.beginPath();x.arc(sx,sy,w*.026,0,TAU);x.fill()}else{x.fillStyle='#f3f0ff';x.beginPath();x.arc(w*.76,H*.2,w*.02,0,TAU);x.fill()}
-    for(let l=0;l<6;l++){const n=nz(seed*13+l*7),d=l/5,base=H*(.46+d*.4),amp=H*(.3-.2*d)*(.45+rough*.8),pts=[];for(let px=0;px<=w+4;px+=4){const u=px/w*(2.2+l*.9)+t*.004*l+l*9;let y=0,a=1,fr=1,m=0;for(let o=0;o<6;o++){y+=(1-Math.abs(n(u*fr+o*17)))*a;m+=a;a*=.32+rough*.26;fr*=2.1}pts.push([px,base-(y/m-.45)*amp])}
-      x.beginPath();x.moveTo(0,H);pts.forEach(p=>x.lineTo(...p));x.lineTo(w,H);x.fillStyle=mc(mc(B,D,.35+d*.6),'#0c1024',d*d*.72);x.fill();
-      if(l===1){x.beginPath();pts.forEach((p,k)=>k?x.lineTo(...p):x.moveTo(...p));for(let k=pts.length-1;k>=0;k--){const[p,y]=pts[k];x.lineTo(p,Math.max(y,Math.min(y+H*.09,H*.47+n(k*.3)*H*.02)))}x.fillStyle=mc('#ffffff',B,.25);x.globalAlpha=.85;x.fill();x.globalAlpha=1}}
-  },'A mountain range drawn from noise');
-  const row=h('div','wrow');box.append(row);slider(row,'Hour',0,24,hour,.1,v=>{hour=v;c.kick()});slider(row,'Roughness',0,1,rough,.01,v=>{rough=v;c.kick()});const b=h('button','btn','New range');b.onclick=()=>{seed++;c.kick()};row.append(b);
+  if(!document.getElementById('wmcss')){const l=h('link');l.id='wmcss';l.rel='stylesheet';l.href='wallpaper/studio.css';document.head.append(l)}
+  const r=h('div'),p=h('p','','Loading the wallpaper maker…');r.append(p);box.append(r);
+  import('./wallpaper/studio.js').then(m=>m.mount(r,{site:true})).catch(()=>{p.textContent='The wallpaper maker didn’t load. Refresh the page to try again.'});
 },
 /* ---------- Sound studio ---------- */
 studio(box){

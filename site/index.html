@@ -41,7 +41,7 @@ body{background:var(--bg)}#gl{cursor:ew-resize}
 .slot h2,.proj:not(.area)>header h2{font-weight:850;font-size:clamp(38px,4.7vw,70px);line-height:1;letter-spacing:0;margin-bottom:20px}.proj h2 .w{display:inline-block;white-space:nowrap}
 .proj h3{font-weight:800;font-stretch:108%;font-size:24px}.area>header h2{font-size:20px;font-weight:800}.plan li b{font-size:17px}.raga .big{font-weight:600}
 .help li::before{border-radius:0}
-@media(max-width:760px),(max-aspect-ratio:9/10){.sheet{padding:0!important;clip-path:none!important;border-radius:0!important;top:30vh!important}.sheet .x{margin:0!important;padding:0 6px 0 var(--pad)!important}.sheet .wid,.sheet .help{margin-inline:calc(var(--pad)*-1)!important;padding-inline:var(--pad)!important}
+@media(max-width:760px),(max-aspect-ratio:9/10){.sheet{padding:0!important;clip-path:none!important;border-radius:0!important;top:30vh!important}.sheet .x{margin:0!important;padding:0 6px 0 var(--pad)!important}.sheet .wid,.sheet .help,.sheet.dev .wid,.sheet.dev .help,.sheet.creative .wid,.sheet.creative .help{margin-inline:calc(var(--pad)*-1)!important;padding-inline:var(--pad)!important}
  #nav{height:70px;grid-template-columns:1fr auto 1fr}#nav button{font-size:15.5px;padding:0 4px;font-stretch:88%}#tabs .big{font-size:22px;min-height:50px;padding:0 15px}#tabs .lab{font-size:15.5px;padding:0 11px}#tabs .lab small{display:none}.top{top:12px;right:12px}.hint{top:70px;left:14px;display:none}#say{top:72px;right:16px;max-width:none}#walltabs{top:71%}#nav span i,.lab i{display:none}#nav [data-v=wall] span{text-transform:none}#nav [data-v=wall] span::first-letter{text-transform:uppercase}#nav button{font-size:19px!important;font-stretch:100%!important}#walltabs .lab{font-size:17px;padding:0 15px}}
 @media(prefers-reduced-motion:reduce){.lab{animation:none!important}}
 /* finish */
@@ -93,6 +93,18 @@ body{background:var(--bg)}#gl{cursor:ew-resize}
 @media(max-width:760px),(max-aspect-ratio:9/10){#tabs .lab.low::after{display:none}}
 .aw{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.aw li{background:var(--wide);border-left:6px solid var(--b);border-radius:8px;padding:14px 16px;display:grid;gap:3px}.aw b{font:700 19px/1.2 var(--disp)}.aw span{font-size:16px;line-height:1.35}@media(max-width:760px){.aw{grid-template-columns:1fr}}
 .edu .how{margin:0 0 14px}
+.tog{display:inline-grid;place-items:center}.top .tog{width:50px;padding:0!important}.x .tog{margin-left:auto;opacity:1;width:46px;height:46px;padding:0;flex:none}.tog svg{width:28px;height:28px;display:block}.tog .ey-r,.tog[aria-pressed=true] .ey-o{display:none}.tog[aria-pressed=true] .ey-r{display:inline}
+.x .cl{width:46px;height:46px;padding:0;display:grid;place-items:center;flex:none}.x .cl svg{width:25px;height:25px}
+/* soft colours: big fills turn pale and carry dark text */
+.soft .x,.soft .help,.soft .raga,.soft .figs div:first-child,.soft .kw,.soft .vm div,.soft .hi .b,.soft .envs>div:last-child{background:var(--fill);color:var(--ink)}.soft .x [aria-current=true]{box-shadow:inset 0 -3px var(--a)}.soft .help h3{color:var(--ink)}.soft .btn:not(.ghost){background:var(--a);border-color:var(--a);color:#fff}.soft .help .btn,.soft .raga .btn,.soft .kw .btn{background:var(--paper)!important;border-color:var(--paper)!important;color:var(--a)!important}.soft .btn:hover{filter:brightness(1.12)}
+.soft #tabs .lab:not(.big):not(.live),.soft #walltabs .lab{background:#fff;color:var(--uit)}.soft #tabs .lab:not(.big):not(.live)::after{border-top-color:#fff}.soft #tabs .lab.live{background:var(--fill);color:var(--uit)}.soft #tabs .lab.live::after{border-top-color:var(--fill)}.soft #tabs .lab.live::before{background:#2f9e63;box-shadow:0 0 0 4px rgba(47,158,99,.22)}.soft #tabs .lab.live.next::before{background:none;box-shadow:inset 0 0 0 2.5px var(--uit)}
+.soft .lab,.soft .top button,.soft #nav,.soft .hint{box-shadow:0 6px 18px -8px rgba(30,30,50,.35)}.soft .wbox canvas,.soft .wbox .gsv,.soft .fbox{filter:saturate(.62) brightness(1.04)}.soft .bdg{background:var(--a);color:#fff}
+@media(max-width:760px),(max-aspect-ratio:9/10){.top{left:12px;right:12px;justify-content:flex-end;gap:6px}.top button,.top .snd{padding:0 11px!important;font-size:15px!important}#tabs .lab.live{gap:7px}#tabs .lab:not(.big){font-size:15px;min-height:38px;padding:0 10px}}
+@media(max-width:480px){.top .snd span{font-size:0}.top .snd{padding:0 16px!important}}
+/* touch: the room owns its swipes, pages own their scrolling */
+#gl,#tabs .lab,#walltabs .lab,#nav,#nav *{touch-action:none}html,body{overscroll-behavior:none}.sheet{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}.x nav,.pics.tall,.kw,.scroll{touch-action:manipulation;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.x nav{scroll-snap-type:x proximity}.x nav button{scroll-snap-align:center}
+@media(max-width:760px){.pics.tall{scroll-snap-type:x mandatory;scrollbar-width:none}.pics.tall figure{scroll-snap-align:center}.pics.tall::-webkit-scrollbar{display:none}.proj section{contain:layout style}}
+@media(prefers-reduced-motion:no-preference){.x nav,.pics.tall{scroll-behavior:smooth}}
 </style>
 </head>
 <body data-view="wall">
@@ -103,7 +115,7 @@ body{background:var(--bg)}#gl{cursor:ew-resize}
 <div id="say" aria-live="polite"></div>
 <div id="tabs" role="navigation" aria-label="Projects"></div>
 <div id="walltabs" role="navigation" aria-label="About Parv"></div>
-<div class="top"><button id="trick" aria-pressed="false">See the trick</button><button class="snd" id="snd" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Play music</span></button></div>
+<div class="top"><button id="calm" class="tog" aria-pressed="false" aria-label="Easy on the eyes" title="Easy on the eyes"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><g class="ey-o"><path d="M3 14.5C6 9.3 9.8 6.8 14 6.8s8 2.5 11 7.7c-3 5.2-6.800 7.7-11 7.700S6 19.700 3 14.500z"/><circle cx="14" cy="14.5" r="3.700" fill="currentColor" stroke="none"/></g><g class="ey-r"><path d="M3.500 11.500c2.800 4.300 6.300 6.400 10.500 6.400s7.700-2.100 10.500-6.400"/><path d="M6.400 15.500l-2 2.700M11 17.600l-.9 3.200M17 17.600l.9 3.200M21.600 15.500l2 2.700"/></g></svg></button><button id="trick" aria-pressed="false">See the trick</button><button class="snd" id="snd" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Play music</span></button></div>
 <nav id="nav" aria-label="Sections"><button data-v="dev"><span>Dev<i> corner</i></span></button><button data-v="wall"><span><i>The </i>wall</span></button><button data-v="creative"><span>Creative<i> corner</i></span></button><div class="rail"><i id="knob"></i></div></nav>
 <aside id="sheet" class="sheet wall" aria-label="Details" tabindex="-1"></aside>
 <script src="content.js"></script><script src="audio.js"></script><script src="widgets.js"></script><script src="gyaan.js"></script><script src="more.js"></script>

@@ -759,7 +759,7 @@ window.SITE={
      "story": [
       "Food gets wasted for a boring reason: nobody remembers what’s behind the curd. And most people eat well or badly by accident, because counting is a chore.",
       "Fridge joins the two. It keeps stock of your kitchen, knows what to use first, and suggests dinner from what you already have. Cook it, and the food leaves the shelf and lands in your day: calories, protein, carbs and fat.",
-      "It starts from Indian food, so “2 roti and dal” just works. The goal is simple. Buy less, bin less, and eat closer to what your body needs."
+      "The first draft of the app is planned to connect with food delivery (Swiggy, Zomato) and quick commerce (Instamart, Zepto), so a delivered dinner or a ten-minute grocery run counts too. It starts from Indian food, so “2 roti and dal” just works. The goal is simple. Buy less, bin less, and eat closer to what your body needs."
      ],
      "widget": "fridge",
      "wtitle": "Run a small fridge",
@@ -796,7 +796,7 @@ window.SITE={
       ],
       [
        "Next",
-       "On the App Store and Google Play."
+       "On the App Store and Google Play. Integrations planned, not live yet: Swiggy and Zomato for delivered meals, Instamart and Zepto for groceries. Their logos belong to them."
       ],
       [
        "Later",
@@ -1074,7 +1074,7 @@ window.SITE={
   },
   {
    "id": "ai",
-   "name": "AI and ML",
+   "name": "AI & ML",
    "line": "Things that read, look and decide.",
    "items": [
     {
@@ -1284,6 +1284,7 @@ window.SITE={
   {
    "id": "poc",
    "name": "Proofs of concept",
+   "short": "POC",
    "line": "Small builds that test one idea. Some are only a backend, some only a frontend.",
    "items": [
     {
@@ -1662,11 +1663,11 @@ window.SITE={
    "tech": "Canvas, noise, patience",
    "interest": 1,
    "story": [
-    "No photos and no image files to start from. Each of these is a few hundred lines describing ridges, light and water. The one below is yours to draw."
+    "No photos and no image files to start from. Each of these is a few hundred lines describing ridges, light and water. Below, you can turn any of them into a wallpaper that moves."
    ],
    "widget": "land",
-   "wtitle": "Draw a mountain range",
-   "whow": "Change the hour and the roughness, or roll a new range.",
+   "wtitle": "Make a live wallpaper",
+   "whow": "Pick a place or name your own, choose the hour, and download it moving.",
    "pics": [
     [
      "land2",
@@ -1695,10 +1696,6 @@ window.SITE={
    ],
    "links": [],
    "plan": [
-    [
-     "Next",
-     "A postcard you can download."
-    ],
     [
      "Later",
      "A print series."
