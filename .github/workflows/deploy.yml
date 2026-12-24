@@ -1,10 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Pushing a branch only saves work. The website changes when the "live" tag moves:
+#   git tag -f live && git push -f origin live
 on:
   push:
-    branches:
-      - main
-      - v2
+    tags:
+      - live
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,8 @@ jobs:
         run: |
           test -f site/index.html
           for f in content widgets gyaan more audio; do node --check "site/$f.js"; done
+          for f in site/wallpaper/*.js; do cp "$f" /tmp/check.mjs; node --check /tmp/check.mjs; done
+          node -e "JSON.parse(require('fs').readFileSync('site/wallpaper/scenes.json','utf8'))"
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
